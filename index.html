@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MoneyMap — Personal Finance</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#26364f;--text:#edf3fb;--muted:#91a2ba;--green:#35c58a;--red:#ff737e;--blue:#72a7ff;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d 55%,#0b1423);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{max-width:1280px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#35c58a,#178c78);display:grid;place-items:center;color:#061b17;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #315342;color:#75dfb0;border-radius:99px;padding:5px 10px;font-size:11px;letter-spacing:.06em}
+.auth{max-width:440px;margin:9vh auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 25px 80px #0005}.auth h2{margin:0 0 6px;font-size:25px}.sub{color:var(--muted);margin:0 0 24px}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:12px;color:#b9c7d9}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;background:#0b1525;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#062018;font-weight:750}.btn.secondary{background:#20314a;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#512b39;color:#ffdce0}.btn.full{width:100%;margin-top:12px}.linkbtn{background:none;border:0;color:#8eb9ff;padding:10px 0}.notice{color:var(--muted);font-size:12px;margin-top:18px}.error{color:#ff9aa2;font-size:13px;min-height:20px;margin-top:10px}.success{color:#75dfb0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.card{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:16px;padding:18px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:25px;font-weight:760;margin-top:8px;letter-spacing:-.03em}.stat .hint{font-size:11px;color:var(--muted);margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side{background:#101a2a;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content;position:sticky;top:15px}.nav{display:flex;gap:10px;align-items:center;width:100%;padding:11px;border:0;background:transparent;color:#b8c6d9;border-radius:10px;text-align:left;margin:3px 0}.nav.active,.nav:hover{background:#20314a;color:#fff}.content{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;margin:4px 0 17px}.heading h2{margin:0;font-size:23px}.heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-top:15px}.card h3{font-size:14px;margin:0 0 15px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #26364a;font-size:12px}th{color:var(--muted);font-weight:600}td{color:#dce6f3}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 15px}.toolbar>*{max-width:220px}.modalback{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(500px,100%);background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{margin:0}.close{background:none;border:0;color:var(--muted);font-size:22px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.bar{height:9px;background:#26364b;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);border-radius:99px}.pill{font-size:10px;padding:4px 8px;border-radius:99px;background:#203b35;color:#8de4bd}.pill.pending{background:#403722;color:#f6d58a}.pill.overdue{background:#482a36;color:#ff9ba4}
+
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:7px 2px}.calendar-day{min-height:104px;border:1px solid var(--line);background:#0e192a;border-radius:10px;padding:7px;min-width:0;cursor:pointer;text-align:left;color:var(--text)}.calendar-day:hover,.calendar-day.selected{border-color:var(--green);background:#17283b}.calendar-day.outside{opacity:.42}.calendar-day.today{box-shadow:inset 0 0 0 1px var(--blue)}.calendar-day-number{font-size:12px;font-weight:750;display:flex;justify-content:space-between}.calendar-event{display:block;font-size:10px;line-height:1.25;padding:3px 5px;border-radius:5px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#403722;color:#f6d58a}.calendar-event.subscription{background:#263a58;color:#a9caff}.calendar-event.income{background:#203b35;color:#8de4bd}.calendar-event.expense{background:#482a36;color:#ff9ba4}.calendar-event.goal{background:#3d3150;color:#d8bdff}.calendar-more{font-size:10px;color:var(--muted);margin-top:4px}.calendar-list-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.calendar-list-item:last-child{border-bottom:0}
+@media(max-width:650px){.calendar-grid{gap:3px}.calendar-day{min-height:76px;padding:4px 3px;border-radius:7px}.calendar-event{font-size:9px;padding:2px 3px}.calendar-weekday{font-size:10px}.calendar-day-number{font-size:11px}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.nav{white-space:nowrap;width:auto}.cards{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat .value{font-size:20px}.top{align-items:flex-start}.tag{display:none}.auth{margin:5vh auto;padding:22px}}
+</style>
+</head>
+<body>
+<div id="authView" class="auth">
+  <div class="brand"><div class="logo">M</div><div><h1>MoneyMap</h1><p>Personal finance, clearly mapped.</p></div></div>
+  <h2 style="margin-top:28px" id="authTitle">Welcome back</h2>
+  <p class="sub" id="authSub">Sign in to access your private financial dashboard.</p>
+  <form id="authForm">
+    <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required></div>
+    <button class="btn full" id="authSubmit">Sign in</button>
+  </form>
+  <button class="linkbtn" id="toggleAuth">Create your first account</button>
+  <div class="error" id="authError"></div>
+  <p class="notice">Private account access. Your records are stored in your Supabase project and protected by database policies.</p>
+</div>
+<div id="appView" class="shell hidden">
+  <header class="top"><div class="brand"><div class="logo">M</div><div><h1>MoneyMap</h1><p>Your personal finance command centre</p></div></div><div style="display:flex;gap:10px;align-items:center"><span class="tag">PRIVATE WORKSPACE</span><button class="btn secondary" id="signOut">Sign out</button></div></header>
+  <div class="layout">
+    <aside class="side">
+      <button class="nav active" data-page="overview">◫ Overview</button>
+      <button class="nav" data-page="transactions">↕ Transactions</button>
+      <button class="nav" data-page="bills">▤ Bills</button>
+      <button class="nav" data-page="budgets">◎ Budgets</button>
+      <button class="nav" data-page="savings">◇ Savings goals</button>
+      <button class="nav" data-page="subscriptions">↻ Subscriptions</button>
+      <button class="nav" data-page="calendar">▦ Financial calendar</button>
+      <button class="nav" data-page="analytics">▥ Analytics</button>
+    </aside>
+    <main class="content">
+      <section id="overviewPage">
+        <div class="heading"><div><h2>Financial overview</h2><p id="welcomeText">Your monthly position at a glance.</p></div><button class="btn" id="quickAdd">＋ Add transaction</button></div>
+        <div class="grid">
+          <div class="stat"><div class="label">Income this month</div><div class="value positive" id="incomeTotal">£0.00</div><div class="hint">Recorded income</div></div>
+          <div class="stat"><div class="label">Spending this month</div><div class="value negative" id="expenseTotal">£0.00</div><div class="hint">Recorded expenditure</div></div>
+          <div class="stat"><div class="label">Net cash flow</div><div class="value" id="netTotal">£0.00</div><div class="hint">Income minus expenditure</div></div>
+          <div class="stat"><div class="label">Bills due</div><div class="value" id="dueTotal">£0.00</div><div class="hint" id="dueHint">Upcoming unpaid bills</div></div>
+        </div>
+        <div class="cards"><div class="card"><h3>Recent transactions</h3><div class="tablewrap"><table><thead><tr><th>Description</th><th>Date</th><th>Category</th><th>Amount</th></tr></thead><tbody id="recentRows"></tbody></table></div></div><div class="card"><h3>Upcoming bills</h3><div id="upcomingBills" class="empty">No bills added yet.</div></div></div>
+      </section>
+      <section id="transactionsPage" class="hidden"><div class="heading"><div><h2>Transactions</h2><p>Track every pound coming in and going out.</p></div><button class="btn" id="addTransaction">＋ Add transaction</button></div><div class="toolbar"><input id="txSearch" placeholder="Search transactions…"><select id="txType"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><button class="btn secondary" id="importCsv">Import CSV</button><input id="csvFile" type="file" accept=".csv,text/csv" class="hidden"></div><div class="card tablewrap"><table><thead><tr><th>Description</th><th>Type</th><th>Category</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="txRows"></tbody></table></div></section>
+      <section id="billsPage" class="hidden"><div class="heading"><div><h2>Bills</h2><p>Track due dates, overdue bills and recurring payment schedules.</p></div><button class="btn" id="addBill">＋ Add bill</button></div><div class="card tablewrap"><table><thead><tr><th>Bill</th><th>Category</th><th>Due date</th><th>Status</th><th>Amount</th><th></th></tr></thead><tbody id="billRows"></tbody></table></div></section>
+      <section id="budgetsPage" class="hidden"><div class="heading"><div><h2>Budgets</h2><p>Set monthly category spending limits.</p></div><button class="btn" id="addBudget">＋ Add budget</button></div><div id="budgetList" class="grid"></div></section>
+      <section id="savingsPage" class="hidden"><div class="heading"><div><h2>Savings goals</h2><p>Give your savings a target and a timeline.</p></div><button class="btn" id="addSavings">＋ Add goal</button></div><div id="savingsList" class="grid"></div></section>
+      <section id="subscriptionsPage" class="hidden"><div class="heading"><div><h2>Subscriptions</h2><p>Monitor recurring payments and renewal dates.</p></div><button class="btn" id="addSubscription">＋ Add subscription</button></div><div class="card tablewrap"><table><thead><tr><th>Name</th><th>Category</th><th>Cycle</th><th>Next payment</th><th>Amount</th><th></th></tr></thead><tbody id="subRows"></tbody></table></div></section>
+      <section id="calendarPage" class="hidden">
+        <div class="heading"><div><h2>Financial calendar</h2><p>See bills, subscription renewals, income and spending by date.</p></div><button class="btn secondary" id="calendarToday">Today</button></div>
+        <div class="card" style="margin-bottom:15px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px">
+            <div style="display:flex;align-items:center;gap:9px"><button class="btn secondary" id="calendarPrev" aria-label="Previous month">←</button><h3 id="calendarMonthLabel" style="margin:0;min-width:145px;text-align:center"></h3><button class="btn secondary" id="calendarNext" aria-label="Next month">→</button></div>
+            <div class="toolbar" style="margin:0"><span class="pill">Bill due</span><span class="pill" style="background:#263a58;color:#a9caff">Subscription</span><span class="pill" style="background:#203b35;color:#8de4bd">Income</span><span class="pill" style="background:#482a36;color:#ff9ba4">Expense</span><span class="pill" style="background:#403722;color:#f6d58a">Savings target</span></div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+        <div class="cards" style="margin-top:0">
+          <div class="card"><h3 id="calendarSelectedTitle">Selected date</h3><div id="calendarDayEvents" class="empty">Select a date to see its entries.</div></div>
+          <div class="card"><h3>Month at a glance</h3><div id="calendarMonthSummary"></div></div>
+        </div>
+        <p class="notice">Calendar entries are generated from your existing bills, subscriptions, transactions and savings goals. This view does not create payments or send notifications.</p>
+      </section>
+      <section id="analyticsPage" class="hidden">
+<div class="heading"><div><h2>Financial analytics</h2><p>Income, spending patterns and monthly cash flow.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="analyticsMonth" type="month" style="background:#0b1525;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px"><button class="btn secondary" id="exportReport">Export monthly CSV</button></div></div>
+<div class="grid">
+<div class="stat"><div class="label">Selected-month income</div><div class="value positive" id="analyticsIncome">£0.00</div></div>
+<div class="stat"><div class="label">Selected-month spending</div><div class="value negative" id="analyticsExpense">£0.00</div></div>
+<div class="stat"><div class="label">Net cash flow</div><div class="value" id="analyticsNet">£0.00</div></div>
+<div class="stat"><div class="label">Savings goals</div><div class="value" id="analyticsGoals">0</div></div>
+</div>
+<div class="cards">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Income vs expenditure</h3><select id="chartPeriod" style="background:#0b1525;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select></div><div style="height:290px;position:relative"><canvas id="monthlyChart" aria-label="Interactive income and expenditure chart"></canvas></div><p class="hint">Hover over points for exact values. Click a legend item to show or hide a series.</p></div>
+<div class="card"><h3>Spending by category</h3><div style="height:290px;position:relative"><canvas id="categoryChart" aria-label="Interactive spending by category chart"></canvas></div><p class="hint">Hover for amounts and percentages. Select a segment to inspect a category.</p><div id="categoryDetail" class="hint" aria-live="polite"></div></div>
+<div class="card"><h3>Budget performance — selected month</h3><div id="budgetAnalytics"></div></div>
+<div class="card"><h3>Savings progress</h3><div id="savingsAnalytics"></div></div>
+</div><p class="notice">Figures are based on records entered into MoneyMap, not live bank feeds.</p>
+</section><p class="notice">MoneyMap is a manual-recordkeeping tool. Figures reflect entries you add or import; they are not live bank balances. Marking a recurring bill paid advances its due date; this version does not yet retain a separate bill-payment history.</p>
+    </main>
+  </div>
+</div>
+<div id="modalBack" class="modalback hidden"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Add item</h3><button class="close" id="modalClose">×</button></div><form id="itemForm"></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Add your Supabase project details here. Never put a secret/service-role key in this file.
+const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const $ = id => document.getElementById(id);
+let supabase, session, page='overview', cache={transactions:[],bills:[],budgets:[],savings_goals:[],subscriptions:[]}, signup=false;
+const money = n => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(Number(n||0));
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date().toISOString().slice(0,10);
+function message(el,txt){$(el).textContent=txt}
+function showAuth(){ $('authView').classList.remove('hidden');$('appView').classList.add('hidden'); }
+function showApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden'); }
+function authMode(){ $('authTitle').textContent=signup?'Create your MoneyMap account':'Welcome back';$('authSub').textContent=signup?'Create your private account. Use an email you control.':'Sign in to access your private financial dashboard.';$('authSubmit').textContent=signup?'Create account':'Sign in';$('toggleAuth').textContent=signup?'Back to sign in':'Create your first account';$('password').autocomplete=signup?'new-password':'current-password';}
+$('toggleAuth').onclick=()=>{signup=!signup;message('authError','');authMode()};
+$('authForm').onsubmit=async e=>{e.preventDefault();message('authError','');if(!configured){message('authError','Add your Supabase URL and publishable key in the script before signing in.');return}const email=$('email').value.trim(),password=$('password').value;let result=signup?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error){message('authError',result.error.message);return}if(signup&&!result.data.session){message('authError','Account created. Check your email to confirm it, then return here to sign in.');return}session=result.data.session;await startApp();};
+$('signOut').onclick=async()=>{await supabase.auth.signOut();session=null;showAuth()};
+function navTo(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['overview','transactions','bills','budgets','savings','subscriptions','calendar','analytics'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));render();}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>navTo(b.dataset.page));
+async function load(table){const {data,error}=await supabase.from(table).select('*').order(table==='transactions'?'transaction_date':table==='bills'?'due_date':table==='subscriptions'?'next_payment_date':'created_at',{ascending:table!=='transactions'});if(error)throw error;cache[table]=data||[]}
+async function refresh(){for(const t of Object.keys(cache))await load(t);render()}
+async function startApp(){showApp();try{await refresh()}catch(e){alert('Could not load MoneyMap data: '+e.message)}}
+
+function monthKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function monthLabel(k){const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'short',year:'2-digit'})}
+let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),calendarSelected=today();
+function calendarEventsForMonth(year,month){
+ const events=[];
+ cache.bills.filter(b=>b.status!=='paid').forEach(b=>{if(String(b.due_date||'').slice(0,7)===`${year}-${String(month+1).padStart(2,'0')}`)events.push({date:b.due_date,type:'bill',title:b.name,amount:Number(b.amount||0),detail:`${b.category||'Bill'} · ${b.status||'pending'}`})});
+ cache.subscriptions.forEach(s=>{if(String(s.next_payment_date||'').slice(0,7)===`${year}-${String(month+1).padStart(2,'0')}`)events.push({date:s.next_payment_date,type:'subscription',title:s.name,amount:Number(s.amount||0),detail:`Renewal · ${s.billing_cycle||'recurring'}`})});
+ cache.transactions.forEach(t=>{if(String(t.transaction_date||'').slice(0,7)===`${year}-${String(month+1).padStart(2,'0')}`)events.push({date:t.transaction_date,type:t.type==='income'?'income':'expense',title:t.description,amount:Number(t.amount||0),detail:`${t.category||'Uncategorised'} · ${t.type}`})});
+ cache.savings_goals.filter(g=>g.target_date&&String(g.target_date).slice(0,7)===`${year}-${String(month+1).padStart(2,'0')}`).forEach(g=>events.push({date:g.target_date,type:'goal',title:g.name,amount:Number(g.target_amount||0),detail:'Savings target date'}));
+ return events.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+}
+function renderCalendar(){
+ const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth(),monthText=calendarCursor.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ $('calendarMonthLabel').textContent=monthText;
+ const events=calendarEventsForMonth(year,month),first=new Date(year,month,1),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset),weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ let html=weekdays.map(d=>`<div class="calendar-weekday">${d}</div>`).join('');
+ for(let i=0;i<42;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const dayEvents=events.filter(e=>e.date===key),classes=['calendar-day',d.getMonth()!==month?'outside':'',key===today()?'today':'',key===calendarSelected?'selected':''].filter(Boolean).join(' ');
+  html+=`<button class="${classes}" data-calendar-date="${key}"><span class="calendar-day-number"><span>${d.getDate()}</span>${key===today()?'<span style="color:var(--blue)">Today</span>':''}</span>${dayEvents.slice(0,3).map(e=>`<span class="calendar-event ${e.type}" title="${esc(e.title)}">${esc(e.title)} · ${money(e.amount)}</span>`).join('')}${dayEvents.length>3?`<span class="calendar-more">+${dayEvents.length-3} more</span>`:''}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;
+ const selectedEvents=events.filter(e=>e.date===calendarSelected);
+ $('calendarSelectedTitle').textContent=new Date(`${calendarSelected}T12:00:00`).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('calendarDayEvents').innerHTML=selectedEvents.length?selectedEvents.map(e=>`<div class="calendar-list-item"><span><b>${esc(e.title)}</b><small style="display:block;color:var(--muted)">${esc(e.detail)}</small></span><span style="white-space:nowrap;font-weight:700">${money(e.amount)}</span></div>`).join(''):'<div class="empty">No recorded items on this date.</div>';
+ const monthBills=events.filter(e=>e.type==='bill'||e.type==='subscription').reduce((s,e)=>s+e.amount,0),monthIncome=events.filter(e=>e.type==='income').reduce((s,e)=>s+e.amount,0),monthSpend=events.filter(e=>e.type==='expense').reduce((s,e)=>s+e.amount,0);
+ $('calendarMonthSummary').innerHTML=`<div class="calendar-list-item"><span>Unpaid bills and renewals</span><b>${money(monthBills)}</b></div><div class="calendar-list-item"><span>Recorded income</span><b class="positive">${money(monthIncome)}</b></div><div class="calendar-list-item"><span>Recorded expenditure</span><b class="negative">${money(monthSpend)}</b></div><div class="calendar-list-item"><span>Net recorded cash flow</span><b class="${monthIncome-monthSpend>=0?'positive':'negative'}">${money(monthIncome-monthSpend)}</b></div><p class="notice">${events.length} calendar item(s) this month.</p>`;
+}
+$('calendarPrev').onclick=()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()-1,1);renderCalendar()};
+$('calendarNext').onclick=()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1);renderCalendar()};
+$('calendarToday').onclick=()=>{calendarCursor=new Date();calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth(),1);calendarSelected=today();renderCalendar()};
+$('calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;calendarSelected=b.dataset.calendarDate;renderCalendar()});
+
+
+let monthlyChartInstance=null, categoryChartInstance=null;
+function renderAnalytics(){
+ const input=$('analyticsMonth');if(!input.value)input.value=monthKey(new Date());const selected=input.value;
+ const tx=cache.transactions.filter(t=>String(t.transaction_date).slice(0,7)===selected);
+ const inc=tx.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount||0),0),out=tx.filter(t=>t.type==='expense').reduce((a,t)=>a+Number(t.amount||0),0);
+ $('analyticsIncome').textContent=money(inc);$('analyticsExpense').textContent=money(out);$('analyticsNet').textContent=money(inc-out);$('analyticsNet').className='value '+(inc-out>=0?'positive':'negative');$('analyticsGoals').textContent=cache.savings_goals.length;
+
+ const period=Number($('chartPeriod')?.value||6),[y,m]=selected.split('-').map(Number),months=[];
+ for(let i=period-1;i>=0;i--){const d=new Date(y,m-1-i,1);months.push(monthKey(d))}
+ const sums=months.map(k=>{const a=cache.transactions.filter(t=>String(t.transaction_date).slice(0,7)===k);return {k,i:a.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount||0),0),o:a.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount||0),0)}});
+ if(monthlyChartInstance)monthlyChartInstance.destroy();
+ monthlyChartInstance=new Chart($('monthlyChart'),{
+  type:'line',
+  data:{labels:sums.map(x=>monthLabel(x.k)),datasets:[
+   {label:'Income',data:sums.map(x=>x.i),borderColor:'#27c58a',backgroundColor:'rgba(39,197,138,.13)',fill:true,tension:.3,pointRadius:4,pointHoverRadius:7},
+   {label:'Expenditure',data:sums.map(x=>x.o),borderColor:'#ff6878',backgroundColor:'rgba(255,104,120,.10)',fill:true,tension:.3,pointRadius:4,pointHoverRadius:7}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#c7d7ee'}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${money(c.parsed.y)}`}}},scales:{x:{ticks:{color:'#9db4d3'},grid:{color:'rgba(130,160,195,.10)'}},y:{beginAtZero:true,ticks:{color:'#9db4d3',callback:v=>'£'+Number(v).toLocaleString('en-GB')},grid:{color:'rgba(130,160,195,.10)'}}}}
+ });
+
+ const cats={};tx.filter(t=>t.type==='expense').forEach(t=>{const c=t.category||'Uncategorised';cats[c]=(cats[c]||0)+Number(t.amount||0)});
+ const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ if(categoryChartInstance)categoryChartInstance.destroy();
+ $('categoryDetail').textContent=entries.length?'Select a segment to view its share of this month’s expenditure.':'No expenditure recorded for this month.';
+ categoryChartInstance=new Chart($('categoryChart'),{
+  type:'doughnut',
+  data:{labels:entries.map(x=>x[0]),datasets:[{data:entries.map(x=>x[1]),backgroundColor:['#27c58a','#5b9cf5','#f2b65d','#ad8af5','#ff6878','#54c7d5','#b6c66a','#e38cb7'],borderColor:'#111d30',borderWidth:3,hoverOffset:9}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{color:'#c7d7ee',padding:14}},tooltip:{callbacks:{label:c=>{const total=c.dataset.data.reduce((a,v)=>a+v,0);return `${c.label}: ${money(c.parsed)} (${total?Math.round(c.parsed/total*100):0}%)`}}}},onClick:(event,elements)=>{if(!elements.length)return;const i=elements[0].index,total=entries.reduce((a,x)=>a+x[1],0),[name,value]=entries[i];$('categoryDetail').textContent=`${name}: ${money(value)} — ${total?Math.round(value/total*100):0}% of recorded spending this month.`}}
+ });
+
+ const budgets=cache.budgets.filter(b=>String(b.budget_month||'').slice(0,7)===selected);
+ $('budgetAnalytics').innerHTML=budgets.length?budgets.map(b=>{const spent=tx.filter(t=>t.type==='expense'&&t.category===b.category).reduce((a,t)=>a+Number(t.amount||0),0),lim=Number(b.monthly_limit||0),pct=lim>0?spent/lim*100:0;return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(b.category)}</b><span>${money(spent)} / ${money(lim)}</span></div><div class="bar" style="margin-top:5px"><span style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--red)':'var(--green)'}"></span></div><div class="hint">${Math.round(pct)}% used${pct>100?' · Over budget':''}</div></div>`}).join(''):'<div class="empty">No budget set for this month.</div>';
+ $('savingsAnalytics').innerHTML=cache.savings_goals.length?cache.savings_goals.map(g=>{const cur=Number(g.current_amount||0),target=Number(g.target_amount||0),pct=target>0?cur/target*100:0;return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(g.name)}</b><span>${money(cur)} / ${money(target)}</span></div><div class="bar" style="margin-top:5px"><span style="width:${Math.min(100,pct)}%"></span></div><div class="hint">${Math.round(pct)}% of target</div></div>`}).join(''):'<div class="empty">No savings goals added yet.</div>';
+}
+$('chartPeriod').onchange=renderAnalytics;
+
+$('analyticsMonth').onchange=renderAnalytics;
+$('exportReport').onclick=()=>{const m=$('analyticsMonth').value||monthKey(new Date()),rows=cache.transactions.filter(t=>String(t.transaction_date).slice(0,7)===m),cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv=[['Date','Type','Description','Category','Amount (£)','Payment method','Notes'].map(cell).join(','),...rows.map(t=>[t.transaction_date,t.type,t.description,t.category,t.amount,t.payment_method,t.notes].map(cell).join(','))].join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`moneymap-report-${m}.csv`;a.click();URL.revokeObjectURL(url)};
+
+function render(){
+ const tx=cache.transactions, bills=cache.bills, now=new Date(), ym=now.toISOString().slice(0,7);
+ const monthTx=tx.filter(t=>String(t.transaction_date).slice(0,7)===ym),inc=monthTx.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount),0),out=monthTx.filter(t=>t.type==='expense').reduce((a,t)=>a+Number(t.amount),0),due=bills.filter(b=>b.status!=='paid').reduce((a,b)=>a+Number(b.amount),0);
+ $('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(out);$('netTotal').textContent=money(inc-out);$('netTotal').className='value '+(inc-out>=0?'positive':'negative');$('dueTotal').textContent=money(due);$('dueHint').textContent=bills.filter(b=>b.status!=='paid').length+' unpaid bill(s)';
+ $('recentRows').innerHTML=tx.slice(0,6).map(t=>`<tr><td>${esc(t.description)}</td><td>${esc(t.transaction_date)}</td><td>${esc(t.category)}</td><td class="${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No transactions recorded yet.</td></tr>';
+ $('upcomingBills').innerHTML=[...bills].filter(b=>b.status!=='paid').sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date))).slice(0,5).map(b=>{const overdue=String(b.due_date)<today();return `<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(b.name)}<small style="display:block;color:${overdue?'var(--red)':'var(--muted)'}">${esc(b.due_date)} · ${overdue?'Overdue':esc(b.frequency)}</small></span><b>${money(b.amount)}</b></div>`}).join('')||'<div class="empty">No unpaid bills.</div>';
+ const search=($('txSearch')?.value||'').toLowerCase(),type=$('txType')?.value||'';
+ $('txRows').innerHTML=tx.filter(t=>(!type||t.type===type)&&(`${t.description} ${t.category}`.toLowerCase().includes(search))).map(t=>`<tr><td>${esc(t.description)}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${esc(t.transaction_date)}</td><td>${money(t.amount)}</td><td><button class="btn secondary" data-edit="transactions" data-id="${t.id}">Edit</button> <button class="btn danger" data-delete="transactions" data-id="${t.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching transactions.</td></tr>';
+ $('billRows').innerHTML=[...bills].sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date))).map(b=>{const overdue=b.status!=='paid'&&String(b.due_date)<today(),status=overdue?'overdue':b.status;return `<tr><td>${esc(b.name)}</td><td>${esc(b.category)}</td><td>${esc(b.due_date)}</td><td><span class="pill ${status}">${status}</span></td><td>${money(b.amount)}</td><td>${b.status!=='paid'?`<button class="btn secondary" data-paid="${b.id}">Mark paid</button>`:''} <button class="btn secondary" data-edit="bills" data-id="${b.id}">Edit</button> <button class="btn danger" data-delete="bills" data-id="${b.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No bills added yet.</td></tr>';
+ $('budgetList').innerHTML=cache.budgets.map(b=>{const budgetMonth=String(b.budget_month||'').slice(0,7),spent=budgetMonth===ym?monthTx.filter(t=>t.type==='expense'&&t.category===b.category).reduce((a,t)=>a+Number(t.amount),0):0,pct=Number(b.monthly_limit)>0?Math.min(100,spent/Number(b.monthly_limit)*100):0;return `<div class="stat"><b>${esc(b.category)}</b><div class="hint">${esc(budgetMonth)}</div><div class="value">${money(spent)} <small style="font-size:12px;color:var(--muted)">/ ${money(b.monthly_limit)}</small></div><div class="bar"><span style="width:${pct}%"></span></div><div class="hint">${Math.round(pct)}% of monthly limit used</div><button class="btn secondary" data-edit="budgets" data-id="${b.id}">Edit budget</button> <button class="btn danger" data-delete="budgets" data-id="${b.id}">Delete</button></div>`}).join('')||'<div class="card empty">No budgets set yet.</div>';
+ $('savingsList').innerHTML=cache.savings_goals.map(g=>{const target=Number(g.target_amount)||0,current=Number(g.current_amount)||0,pct=target>0?Math.min(100,current/target*100):0;return `<div class="stat"><b>${esc(g.name)}</b><div class="value">${money(current)}</div><div class="hint">Target ${money(target)} · ${g.target_date||'No target date'}</div><div class="bar"><span style="width:${pct}%"></span></div><div class="hint">${Math.round(pct)}% saved</div><button class="btn" data-contribute="${g.id}">＋ Add savings</button> <button class="btn secondary" data-edit="savings_goals" data-id="${g.id}">Edit goal</button> <button class="btn danger" data-delete="savings_goals" data-id="${g.id}">Delete</button></div>`}).join('')||'<div class="card empty">No savings goals yet.</div>';
+ $('subRows').innerHTML=cache.subscriptions.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.category)}</td><td>${esc(s.billing_cycle)}</td><td>${esc(s.next_payment_date)}</td><td>${money(s.amount)}</td><td><button class="btn secondary" data-renew="${s.id}">Mark paid / renew</button> <button class="btn secondary" data-edit="subscriptions" data-id="${s.id}">Edit</button> <button class="btn danger" data-delete="subscriptions" data-id="${s.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No subscriptions added yet.</td></tr>';
+  renderAnalytics();
+  renderCalendar();
+}
+$('txSearch').oninput=render;$('txType').onchange=render;
+function openModal(title,fields,table,record=null){
+ $('modalTitle').textContent=title;const form=$('itemForm');
+ form.innerHTML=fields.map(f=>{const value=record&&record[f.name]!==undefined?record[f.name]:(f.value??'');return `<div class="field"><label>${f.label}</label>${f.options?`<select name="${f.name}" ${f.required===false?'':'required'}>${f.options.map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`:`<input name="${f.name}" type="${f.type||'text'}" ${f.step?'step="'+f.step+'"':''} ${f.min?'min="'+f.min+'"':''} value="${esc(value)}" ${f.required===false?'':'required'}>`}</div>`}).join('')+'<div class="actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button class="btn">'+(record?'Save changes':'Save')+'</button></div>';
+ $('modalBack').classList.remove('hidden');$('cancelModal').onclick=closeModal;
+ form.onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(form).entries());obj.user_id=session.user.id;try{let result;if(record){delete obj.user_id;result=await supabase.from(table).update(obj).eq('id',record.id).eq('user_id',session.user.id)}else{result=await supabase.from(table).insert(obj)}if(result.error)throw result.error;closeModal();await refresh()}catch(err){alert('Could not save: '+err.message)}};
+}
+function closeModal(){$('modalBack').classList.add('hidden')};$('modalClose').onclick=closeModal;$('modalBack').onclick=e=>{if(e.target===$('modalBack'))closeModal()};
+const typeOptions=[{value:'expense',label:'Expense'},{value:'income',label:'Income'}],frequency=[{value:'monthly',label:'Monthly'},{value:'weekly',label:'Weekly'},{value:'quarterly',label:'Quarterly'},{value:'yearly',label:'Yearly'},{value:'one_off',label:'One-off'}];
+function addTx(){openModal('Add transaction',[{name:'type',label:'Type',options:typeOptions},{name:'description',label:'Description'},{name:'category',label:'Category',options:['Salary','Benefits','Housing','Utilities','Food','Transport','Shopping','Health','Entertainment','Other'].map(x=>({value:x,label:x}))},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'transaction_date',label:'Date',type:'date',value:today()},{name:'payment_method',label:'Payment method',required:false},{name:'notes',label:'Notes',required:false}], 'transactions')}
+$('quickAdd').onclick=$('addTransaction').onclick=addTx;
+$('addBill').onclick=()=>openModal('Add bill',[{name:'name',label:'Bill name'},{name:'category',label:'Category',options:['Housing','Utilities','Phone','Internet','Insurance','Transport','Other'].map(x=>({value:x,label:x}))},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'due_date',label:'Due date',type:'date',value:today()},{name:'frequency',label:'Frequency',options:frequency},{name:'status',label:'Status',options:[{value:'pending',label:'Pending'},{value:'paid',label:'Paid'}]}],'bills');
+$('addBudget').onclick=()=>openModal('Set monthly budget',[{name:'category',label:'Category'},{name:'monthly_limit',label:'Monthly limit (£)',type:'number',step:'0.01',min:'0.01'},{name:'budget_month',label:'Month',type:'date',value:today()}],'budgets');
+$('addSavings').onclick=()=>openModal('Create savings goal',[{name:'name',label:'Goal name'},{name:'target_amount',label:'Target amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'current_amount',label:'Already saved (£)',type:'number',step:'0.01',min:'0',value:'0'},{name:'target_date',label:'Target date',type:'date',required:false},{name:'notes',label:'Notes',required:false}],'savings_goals');
+$('addSubscription').onclick=()=>openModal('Add subscription',[{name:'name',label:'Subscription name'},{name:'category',label:'Category',value:'Other'},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'billing_cycle',label:'Billing cycle',options:frequency.filter(x=>x.value!=='one_off')},{name:'next_payment_date',label:'Next payment date',type:'date',value:today()}],'subscriptions');
+function nextBillDate(dateValue, frequencyValue){const d=new Date(`${dateValue}T12:00:00`);if(frequencyValue==='weekly')d.setDate(d.getDate()+7);else if(frequencyValue==='monthly')d.setMonth(d.getMonth()+1);else if(frequencyValue==='quarterly')d.setMonth(d.getMonth()+3);else if(frequencyValue==='yearly')d.setFullYear(d.getFullYear()+1);else return null;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+document.addEventListener('click',async e=>{
+ const edit=e.target.closest('[data-edit]');if(edit){const table=edit.dataset.edit,record=cache[table].find(x=>x.id===edit.dataset.id);if(!record)return;
+ const schemas={
+ transactions:[{name:'type',label:'Type',options:typeOptions},{name:'description',label:'Description'},{name:'category',label:'Category',options:['Salary','Benefits','Housing','Utilities','Food','Transport','Shopping','Health','Entertainment','Other'].map(x=>({value:x,label:x}))},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'transaction_date',label:'Date',type:'date'},{name:'payment_method',label:'Payment method',required:false},{name:'notes',label:'Notes',required:false}],
+ bills:[{name:'name',label:'Bill name'},{name:'category',label:'Category',options:['Housing','Utilities','Phone','Internet','Insurance','Transport','Other'].map(x=>({value:x,label:x}))},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'due_date',label:'Due date',type:'date'},{name:'frequency',label:'Frequency',options:frequency},{name:'status',label:'Status',options:[{value:'pending',label:'Pending'},{value:'paid',label:'Paid'}] }],
+ budgets:[{name:'category',label:'Category'},{name:'monthly_limit',label:'Monthly limit (£)',type:'number',step:'0.01',min:'0.01'},{name:'budget_month',label:'Month',type:'date'}],
+ savings_goals:[{name:'name',label:'Goal name'},{name:'target_amount',label:'Target amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'current_amount',label:'Already saved (£)',type:'number',step:'0.01',min:'0'},{name:'target_date',label:'Target date',type:'date',required:false},{name:'notes',label:'Notes',required:false}],
+ subscriptions:[{name:'name',label:'Subscription name'},{name:'category',label:'Category'},{name:'amount',label:'Amount (£)',type:'number',step:'0.01',min:'0.01'},{name:'billing_cycle',label:'Billing cycle',options:frequency.filter(x=>x.value!=='one_off')},{name:'next_payment_date',label:'Next payment date',type:'date'}]
+ };openModal('Edit '+table.replace('_',' '),schemas[table],table,record);return;}
+ const contribution=e.target.closest('[data-contribute]');if(contribution){const goal=cache.savings_goals.find(g=>g.id===contribution.dataset.contribute);if(!goal)return;const amount=prompt(`How much are you adding to ${goal.name}? (£)`);if(amount===null)return;const n=Number(amount);if(!Number.isFinite(n)||n<=0){alert('Enter a valid amount greater than zero.');return;}const {error}=await supabase.from('savings_goals').update({current_amount:Number(goal.current_amount||0)+n}).eq('id',goal.id).eq('user_id',session.user.id);if(error)alert('Could not update savings: '+error.message);else await refresh();return;}
+ const renew=e.target.closest('[data-renew]');if(renew){const sub=cache.subscriptions.find(s=>s.id===renew.dataset.renew);if(!sub)return;const next=nextBillDate(sub.next_payment_date,sub.billing_cycle);if(!next){alert('Unsupported billing cycle.');return;}if(!confirm(`Mark ${sub.name} as paid and move its next payment date to ${next}? This updates the next date; it does not create a payment-history entry.`))return;const {error}=await supabase.from('subscriptions').update({next_payment_date:next}).eq('id',sub.id).eq('user_id',session.user.id);if(error)alert(error.message);else await refresh();return;}
+ const d=e.target.closest('[data-delete]');if(d&&confirm('Delete this record?')){const {error}=await supabase.from(d.dataset.delete).delete().eq('id',d.dataset.id);if(error)alert(error.message);else await refresh()}const p=e.target.closest('[data-paid]');if(p){const bill=cache.bills.find(b=>b.id===p.dataset.paid);if(!bill)return;const next=nextBillDate(bill.due_date,bill.frequency);const update=next?{due_date:next,status:'pending'}:{status:'paid'};const promptText=next?`Mark ${bill.name} as paid and move its next due date to ${next}? This updates the bill's next due date; it does not create a payment-history entry.`:`Mark ${bill.name} as paid?`;if(!confirm(promptText))return;const {error}=await supabase.from('bills').update(update).eq('id',p.dataset.paid);if(error)alert(error.message);else await refresh()}});
+$('importCsv').onclick=()=>$('csvFile').click();
+$('csvFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const text=await file.text(),lines=text.split(/\r?\n/).filter(Boolean),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase().replace(/^"|"$/g,''));const idx=k=>headers.indexOf(k);const required=['description','type','category','amount','transaction_date'];if(required.some(k=>idx(k)<0))throw new Error('CSV needs these column headings: description,type,category,amount,transaction_date');const rows=lines.map(line=>{const cols=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];const vals=cols.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));return {description:vals[idx('description')],type:vals[idx('type')].toLowerCase(),category:vals[idx('category')],amount:Number(vals[idx('amount')]),transaction_date:vals[idx('transaction_date')],user_id:session.user.id,source:'csv'}}).filter(r=>r.description&&['income','expense'].includes(r.type)&&r.amount>0);if(!rows.length)throw new Error('No valid rows found.');const {error}=await supabase.from('transactions').insert(rows);if(error)throw error;alert(`${rows.length} transactions imported.`);await refresh()}catch(err){alert('CSV import failed: '+err.message)}finally{e.target.value=''}};
+if(configured){supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data:{session:s}}=await supabase.auth.getSession();session=s;if(session)await startApp();else showAuth()}else{showAuth();message('authError','Configuration required: add your project URL and publishable key in this file.')}
+</script>
+</body>
+</html>
